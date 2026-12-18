@@ -6,7 +6,7 @@ struct NowPlayingView: View {
     @State private var isShowingQueue = false
 
     private var state: PlayerState { remote.state }
-    private var computerName: String { remote.computer?.name ?? "Computer" }
+    private var computerName: String { remote.computer?.name ?? String(localized: "Computer", comment: "Stands in for the computer's name when it has none") }
 
     var body: some View {
         NavigationStack {
@@ -60,15 +60,20 @@ struct NowPlayingView: View {
     private var player: some View {
         VStack(spacing: 0) {
             Spacer(minLength: 8)
+            // Playback runs left to right in every language, as Apple's own
+            // players do in Arabic and Hebrew: back on the left, forward on the
+            // right, for the double-tap sides, the scrubber and the keys.
             Artwork(seed: state.title, frame: remote.thumbnail)
-                .overlay { DoubleTapToSkip() }
+                .overlay { DoubleTapToSkip().environment(\.layoutDirection, .leftToRight) }
                 .scaleEffect(state.isPaused ? 0.9 : 1)
                 .animation(.spring(duration: 0.5, bounce: 0.3), value: state.isPaused)
             Spacer(minLength: 28)
             titles
             ScrubberView()
+                .environment(\.layoutDirection, .leftToRight)
                 .padding(.top, 20)
             TransportControls()
+                .environment(\.layoutDirection, .leftToRight)
                 .padding(.vertical, 28)
             VolumeControl()
             Spacer(minLength: 28)
@@ -80,7 +85,7 @@ struct NowPlayingView: View {
 
     private var titles: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(state.title ?? "Untitled")
+            Text(state.title ?? String(localized: "Untitled", comment: "What's playing has no title"))
                 .font(.title2.weight(.bold))
                 .lineLimit(2)
             Text(subtitle)
@@ -95,10 +100,10 @@ struct NowPlayingView: View {
 
     private var subtitle: String {
         if let chapter = state.currentChapter {
-            return chapter.title ?? "Chapter \(chapter.index + 1)"
+            return chapter.title ?? String(localized: "Chapter \(chapter.index + 1)", comment: "A chapter with no name of its own, numbered from 1")
         }
         if state.playlist.count > 1, let index = state.playlistIndex {
-            return "\(index + 1) of \(state.playlist.count)"
+            return String(localized: "\(index + 1) of \(state.playlist.count)", comment: "Under the title: which item of the playlist is playing, as in 2 of 5")
         }
         return " "
     }
@@ -139,11 +144,11 @@ struct NowPlayingView: View {
     }
 
     private var statusText: String {
-        if remote.isDemo { return "Demo · tap to exit" }
+        if remote.isDemo { return String(localized: "Demo · tap to exit", comment: "Under the computer's name at the top, in Demo Mode") }
         return switch remote.status {
-        case .connected: state.isRunning ? "mpv" : "mpv not running"
-        case .connecting, .needsPairing: "Connecting…"
-        case .unreachable: "Offline"
+        case .connected: state.isRunning ? "mpv" : String(localized: "mpv not running")
+        case .connecting, .needsPairing: String(localized: "Connecting…")
+        case .unreachable: String(localized: "Offline")
         }
     }
 }

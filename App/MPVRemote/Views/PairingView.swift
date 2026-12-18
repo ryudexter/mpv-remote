@@ -26,7 +26,7 @@ struct PairingView: View {
                         VStack(spacing: 8) {
                             Text("Enter Pairing Code")
                                 .font(.title2.bold())
-                            Text("Type the code that appears over the video in mpv on \(remote.computer?.name ?? "your computer").")
+                            Text("Type the code that appears over the video in mpv on \(remote.computer?.name ?? String(localized: "your computer", comment: "Fills in the computer's name in “Type the code that appears over the video in mpv on %@.” when it has none")).")
                                 .multilineTextAlignment(.center)
                                 .foregroundStyle(.secondary)
                         }

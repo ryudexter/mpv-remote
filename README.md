@@ -100,6 +100,29 @@ It has run in the Watch and iPhone simulators, against the companion's server
 and in Demo Mode, including with the iPhone app in the background; not yet on
 a real Watch.
 
+### Languages
+
+Since 1.5 the iPhone and Watch apps are in 26 languages: English, Arabic,
+Chinese (Simplified and Traditional), Danish, Dutch, French, German, Hebrew,
+Hindi, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Polish,
+Portuguese, Romanian, Russian, Spanish, Swedish, Thai, Turkish, Ukrainian and
+Vietnamese. The demo's made-up series is translated too. The Mac script stays
+in English.
+
+The String Catalogs (`App/Common/Localizable.xcstrings` for both apps,
+`App/MPVRemote/InfoPlist.xcstrings` for the Local Network prompt) are
+generated: the translations live in `App/Localization/translations/<language>/`.
+After adding or changing text in the apps:
+
+```bash
+App/Localization/export.sh                  # English source strings, and what each language is missing
+python3 -I App/Localization/l10n.py check   # every language complete, placeholders intact
+python3 -I App/Localization/l10n.py build   # writes both catalogs
+```
+
+The translations are Claude's and haven't been read by native speakers. The
+App Store text, in 32 store locales, is in `AppStore/store-l10n/`.
+
 ## Tests
 
 `swift test --package-path Shared` runs the tests for the logic both apps and

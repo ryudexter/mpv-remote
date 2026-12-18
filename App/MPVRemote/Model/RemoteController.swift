@@ -87,7 +87,7 @@ final class RemoteController {
         let demo = DemoPlayer()
         demo.onChange = { [weak self] state in self?.receive(state) }
         self.demo = demo
-        computer = SavedComputer(name: "Demo Mac", address: .demo, token: "demo")
+        computer = SavedComputer(name: String(localized: "Demo Mac", comment: "The pretend computer's name in Demo Mode"), address: .demo, token: "demo")
         status = .connected
         connectedMoments += 1
         receive(demo.state)

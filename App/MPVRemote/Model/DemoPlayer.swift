@@ -15,13 +15,35 @@ final class DemoPlayer {
         var chapters: [String]
     }
 
+    // The demo's made-up series, translated so the demo reads naturally in each language.
     private static let episodes = [
-        Episode(title: "Arrival", duration: 3130, chapters: ["Cold Open", "The Harbour", "Lights Out", "Departure"]),
-        Episode(title: "The Northern Lights", duration: 2856, chapters: ["Cold Open", "Into the Dark", "Aurora Over the Fjord", "First Light"]),
-        Episode(title: "Midnight Sun", duration: 2942, chapters: ["Cold Open", "The Long Day", "Across the Ice", "Sunset at Two"]),
-        Episode(title: "Ice and Fire", duration: 3105, chapters: ["Cold Open", "The Volcano", "Meltwater", "Embers"]),
-        Episode(title: "Homecoming", duration: 3320, chapters: ["Cold Open", "The Last Crossing", "Harbour Lights", "Home"]),
+        Episode(title: String(localized: "Arrival", comment: "Demo Mode: an episode title"), duration: 3130,
+                chapters: [coldOpen,
+                           String(localized: "The Harbour", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Lights Out", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Departure", comment: "Demo Mode: a chapter title")]),
+        Episode(title: String(localized: "The Northern Lights", comment: "Demo Mode: an episode title"), duration: 2856,
+                chapters: [coldOpen,
+                           String(localized: "Into the Dark", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Aurora Over the Fjord", comment: "Demo Mode: a chapter title"),
+                           String(localized: "First Light", comment: "Demo Mode: a chapter title")]),
+        Episode(title: String(localized: "Midnight Sun", comment: "Demo Mode: an episode title"), duration: 2942,
+                chapters: [coldOpen,
+                           String(localized: "The Long Day", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Across the Ice", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Sunset at Two", comment: "Demo Mode: a chapter title")]),
+        Episode(title: String(localized: "Ice and Fire", comment: "Demo Mode: an episode title"), duration: 3105,
+                chapters: [coldOpen,
+                           String(localized: "The Volcano", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Meltwater", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Embers", comment: "Demo Mode: a chapter title")]),
+        Episode(title: String(localized: "Homecoming", comment: "Demo Mode: an episode title"), duration: 3320,
+                chapters: [coldOpen,
+                           String(localized: "The Last Crossing", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Harbour Lights", comment: "Demo Mode: a chapter title"),
+                           String(localized: "Home", comment: "Demo Mode: a chapter title")]),
     ]
+    private static let coldOpen = String(localized: "Cold Open", comment: "Demo Mode: the first chapter of each episode, the scene before the opening titles")
 
     init() {
         state.isRunning = true
@@ -31,7 +53,7 @@ final class DemoPlayer {
         state.tracks = [
             Track(kind: .video, number: 1, title: nil, language: nil, codec: "h264", isSelected: true, isExternal: false),
             Track(kind: .audio, number: 1, title: nil, language: "eng", codec: "aac", isSelected: true, isExternal: false),
-            Track(kind: .audio, number: 2, title: "Director's Commentary", language: "eng", codec: "aac", isSelected: false, isExternal: false),
+            Track(kind: .audio, number: 2, title: String(localized: "Director's Commentary", comment: "Demo Mode: an audio track's name"), language: "eng", codec: "aac", isSelected: false, isExternal: false),
             Track(kind: .audio, number: 3, title: nil, language: "jpn", codec: "aac", isSelected: false, isExternal: false),
             Track(kind: .subtitle, number: 1, title: nil, language: "eng", codec: "subrip", isSelected: true, isExternal: false),
             Track(kind: .subtitle, number: 2, title: "SDH", language: "eng", codec: "subrip", isSelected: false, isExternal: false),
