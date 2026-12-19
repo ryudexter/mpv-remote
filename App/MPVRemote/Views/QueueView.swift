@@ -26,7 +26,7 @@ struct QueueView: View {
                         }
                     case .chapters:
                         ForEach(state.chapters) { chapter in
-                            row(chapter.title ?? "Chapter \(chapter.index + 1)", detail: formatTime(chapter.time),
+                            row(chapter.title ?? String(localized: "Chapter \(chapter.index + 1)", comment: "A chapter with no name of its own, numbered from 1"), detail: formatTime(chapter.time),
                                 isCurrent: chapter.index == state.chapterIndex) {
                                 remote.send(.selectChapter(chapter.index))
                             }

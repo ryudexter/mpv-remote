@@ -1,0 +1,775 @@
+[
+  {
+    "key": "Track %lld",
+    "comment": "An audio or subtitle track with no name or language",
+    "where": [
+      "Common/Formatting.swift:16"
+    ]
+  },
+  {
+    "key": "Arrival",
+    "comment": "Demo Mode: an episode title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:20"
+    ]
+  },
+  {
+    "key": "The Harbour",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:22"
+    ]
+  },
+  {
+    "key": "Lights Out",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:23"
+    ]
+  },
+  {
+    "key": "Departure",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:24"
+    ]
+  },
+  {
+    "key": "The Northern Lights",
+    "comment": "Demo Mode: an episode title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:25"
+    ]
+  },
+  {
+    "key": "Into the Dark",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:27"
+    ]
+  },
+  {
+    "key": "Aurora Over the Fjord",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:28"
+    ]
+  },
+  {
+    "key": "First Light",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:29"
+    ]
+  },
+  {
+    "key": "Midnight Sun",
+    "comment": "Demo Mode: an episode title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:30"
+    ]
+  },
+  {
+    "key": "The Long Day",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:32"
+    ]
+  },
+  {
+    "key": "Across the Ice",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:33"
+    ]
+  },
+  {
+    "key": "Sunset at Two",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:34"
+    ]
+  },
+  {
+    "key": "Ice and Fire",
+    "comment": "Demo Mode: an episode title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:35"
+    ]
+  },
+  {
+    "key": "The Volcano",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:37"
+    ]
+  },
+  {
+    "key": "Meltwater",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:38"
+    ]
+  },
+  {
+    "key": "Embers",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:39"
+    ]
+  },
+  {
+    "key": "Homecoming",
+    "comment": "Demo Mode: an episode title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:40"
+    ]
+  },
+  {
+    "key": "The Last Crossing",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:42"
+    ]
+  },
+  {
+    "key": "Harbour Lights",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:43"
+    ]
+  },
+  {
+    "key": "Home",
+    "comment": "Demo Mode: a chapter title",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:44"
+    ]
+  },
+  {
+    "key": "Cold Open",
+    "comment": "Demo Mode: the first chapter of each episode, the scene before the opening titles",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:46"
+    ]
+  },
+  {
+    "key": "Director's Commentary",
+    "comment": "Demo Mode: an audio track's name",
+    "where": [
+      "MPVRemote/Model/DemoPlayer.swift:56"
+    ]
+  },
+  {
+    "key": "Demo Mac",
+    "comment": "The pretend computer's name in Demo Mode",
+    "where": [
+      "MPVRemote/Model/RemoteController.swift:90"
+    ]
+  },
+  {
+    "key": "Can't connect",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:116"
+    ]
+  },
+  {
+    "key": "Looking for computers…",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:26"
+    ]
+  },
+  {
+    "key": "On This Network",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:38"
+    ]
+  },
+  {
+    "key": "Open a video in mpv on a Mac with the MPV Remote script and it will show up here.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:40"
+    ]
+  },
+  {
+    "key": "Enter Address Manually",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:44"
+    ]
+  },
+  {
+    "key": "Get MPV Player Tiger Version",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:51"
+    ]
+  },
+  {
+    "key": "Add the Script to Your mpv",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:54"
+    ]
+  },
+  {
+    "key": "Set Up Your Mac",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:57"
+    ]
+  },
+  {
+    "key": "MPV Player Tiger Version, on the Mac App Store, is the player this app is made with, and it has the MPV Remote script built in. Already use mpv, or want it free from GitHub? Just add the free script.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:59"
+    ]
+  },
+  {
+    "key": "Try the Demo",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:63"
+    ]
+  },
+  {
+    "key": "Explore the app with a pretend player. No Mac needed.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:67"
+    ]
+  },
+  {
+    "key": "Connect",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:70",
+      "MPVRemote/Views/ComputerPickerView.swift:77"
+    ]
+  },
+  {
+    "key": "Computer Address",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:72"
+    ]
+  },
+  {
+    "key": "192.168.1.20",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:73"
+    ]
+  },
+  {
+    "key": "Cancel",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:82",
+      "MPVRemote/Views/PairingView.swift:61"
+    ]
+  },
+  {
+    "key": "The IP address or name of the Mac running mpv with the MPV Remote script.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:84"
+    ]
+  },
+  {
+    "key": "Control mpv from your iPhone",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ComputerPickerView.swift:97"
+    ]
+  },
+  {
+    "key": "Connecting to",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ConnectingView.swift:37"
+    ]
+  },
+  {
+    "key": "Connecting to %@",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/ConnectingView.swift:52"
+    ]
+  },
+  {
+    "key": "%lld of %lld",
+    "comment": "Under the title: which item of the playlist is playing, as in 2 of 5",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:101"
+    ]
+  },
+  {
+    "key": "Exit Demo",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:111"
+    ]
+  },
+  {
+    "key": "Change Computer",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:116"
+    ]
+  },
+  {
+    "key": "Exit Full Screen",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:133",
+      "MPVRemoteWatch/WatchRemoteView.swift:452"
+    ]
+  },
+  {
+    "key": "Full Screen",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:133",
+      "MPVRemoteWatch/WatchRemoteView.swift:452"
+    ]
+  },
+  {
+    "key": "Demo · tap to exit",
+    "comment": "Under the computer's name at the top, in Demo Mode",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:142"
+    ]
+  },
+  {
+    "key": "mpv not running",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:144"
+    ]
+  },
+  {
+    "key": "Connecting…",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:145"
+    ]
+  },
+  {
+    "key": "Offline",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:146"
+    ]
+  },
+  {
+    "key": "%lld s",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:224"
+    ]
+  },
+  {
+    "key": "Can't Reach %@",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:34"
+    ]
+  },
+  {
+    "key": "Open a video in mpv on %@, and make sure your iPhone is on the same Wi-Fi. It reconnects by itself.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:36"
+    ]
+  },
+  {
+    "key": "Try Again",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:38"
+    ]
+  },
+  {
+    "key": "Nothing Playing",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:50"
+    ]
+  },
+  {
+    "key": "mpv is open on %@, but nothing is loaded.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:53",
+      "MPVRemoteWatch/WatchRemoteView.swift:234"
+    ]
+  },
+  {
+    "key": "Open a video with mpv on %@ and it will show up here.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:54"
+    ]
+  },
+  {
+    "key": "Untitled",
+    "comment": "What's playing has no title",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:83",
+      "MPVRemoteWatch/WatchRemoteView.swift:149"
+    ]
+  },
+  {
+    "key": "Computer",
+    "comment": "Stands in for the computer's name when it has none",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:9"
+    ]
+  },
+  {
+    "key": "Chapter %lld",
+    "comment": "A chapter with no name of its own, numbered from 1",
+    "where": [
+      "MPVRemote/Views/NowPlayingView.swift:98",
+      "MPVRemote/Views/QueueView.swift:29"
+    ]
+  },
+  {
+    "key": "Enter Pairing Code",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:27"
+    ]
+  },
+  {
+    "key": "Type the code that appears over the video in mpv on %@.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:29"
+    ]
+  },
+  {
+    "key": "your computer",
+    "comment": "Fills in the computer's name in “Type the code that appears over the video in mpv on %@.” when it has none",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:29"
+    ]
+  },
+  {
+    "key": " ",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:37"
+    ]
+  },
+  {
+    "key": "That code didn't match. Try again.",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:37"
+    ]
+  },
+  {
+    "key": "",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PairingView.swift:82"
+    ]
+  },
+  {
+    "key": "Mute",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:126",
+      "MPVRemoteWatch/WatchRemoteView.swift:458"
+    ]
+  },
+  {
+    "key": "Unmute",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:126",
+      "MPVRemoteWatch/WatchRemoteView.swift:458"
+    ]
+  },
+  {
+    "key": "Volume",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:144"
+    ]
+  },
+  {
+    "key": "Queue",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:191"
+    ]
+  },
+  {
+    "key": "Subtitles",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:201",
+      "MPVRemote/Views/PlayerControls.swift:219",
+      "MPVRemoteWatch/WatchRemoteView.swift:462"
+    ]
+  },
+  {
+    "key": "Off",
+    "comment": "Subtitles turned off",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:205",
+      "MPVRemoteWatch/WatchRemoteView.swift:463"
+    ]
+  },
+  {
+    "key": "Timing: %@ s",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:211"
+    ]
+  },
+  {
+    "key": "Show Earlier",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:212"
+    ]
+  },
+  {
+    "key": "Show Later",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:214"
+    ]
+  },
+  {
+    "key": "Audio",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:226",
+      "MPVRemote/Views/PlayerControls.swift:235",
+      "MPVRemoteWatch/WatchRemoteView.swift:474"
+    ]
+  },
+  {
+    "key": "Speed",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:244"
+    ]
+  },
+  {
+    "key": "Speed %@",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:257"
+    ]
+  },
+  {
+    "key": "Playback position",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:45"
+    ]
+  },
+  {
+    "key": "%@ of %@",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:46"
+    ]
+  },
+  {
+    "key": "Previous",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:63",
+      "MPVRemoteWatch/WatchRemoteView.swift:118"
+    ]
+  },
+  {
+    "key": "Back 10 Seconds",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:66",
+      "MPVRemoteWatch/WatchRemoteView.swift:387"
+    ]
+  },
+  {
+    "key": "Pause",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:78",
+      "MPVRemoteWatch/WatchRemoteView.swift:123",
+      "MPVRemoteWatch/WatchRemoteView.swift:388"
+    ]
+  },
+  {
+    "key": "Play",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:78",
+      "MPVRemoteWatch/WatchRemoteView.swift:123",
+      "MPVRemoteWatch/WatchRemoteView.swift:388"
+    ]
+  },
+  {
+    "key": "Forward 30 Seconds",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:80"
+    ]
+  },
+  {
+    "key": "Next",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/PlayerControls.swift:82",
+      "MPVRemoteWatch/WatchRemoteView.swift:127"
+    ]
+  },
+  {
+    "key": "Chapters",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/QueueView.swift:42",
+      "MPVRemote/Views/QueueView.swift:49"
+    ]
+  },
+  {
+    "key": "Playlist",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/QueueView.swift:42",
+      "MPVRemote/Views/QueueView.swift:48"
+    ]
+  },
+  {
+    "key": "Show",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/QueueView.swift:47"
+    ]
+  },
+  {
+    "key": "Done",
+    "comment": "",
+    "where": [
+      "MPVRemote/Views/QueueView.swift:56"
+    ]
+  },
+  {
+    "key": "Can't reach your iPhone. Keep it nearby with Bluetooth or Wi-Fi on.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/RemoteLink.swift:145"
+    ]
+  },
+  {
+    "key": "Choose your computer in MPV Remote on your iPhone.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:225"
+    ]
+  },
+  {
+    "key": "Open MPV Remote on your iPhone to pair with %@.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:227"
+    ]
+  },
+  {
+    "key": "Connecting to %@…",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:229"
+    ]
+  },
+  {
+    "key": "Can't reach %@. Open a video in mpv on it.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:231"
+    ]
+  },
+  {
+    "key": "Open a video with mpv on %@.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:235"
+    ]
+  },
+  {
+    "key": "Options",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:32",
+      "MPVRemoteWatch/WatchRemoteView.swift:488"
+    ]
+  },
+  {
+    "key": "Tap to play or pause",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:331"
+    ]
+  },
+  {
+    "key": "Swipe sideways to skip 10 seconds",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:332"
+    ]
+  },
+  {
+    "key": "Turn the Digital Crown for volume",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:333"
+    ]
+  },
+  {
+    "key": "Got It",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:334"
+    ]
+  },
+  {
+    "key": "Louder",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:385"
+    ]
+  },
+  {
+    "key": "Forward 10 Seconds",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:389"
+    ]
+  },
+  {
+    "key": "Quieter",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:391"
+    ]
+  },
+  {
+    "key": "To use another computer, choose it in MPV Remote on your iPhone.",
+    "comment": "",
+    "where": [
+      "MPVRemoteWatch/WatchRemoteView.swift:485"
+    ]
+  }
+]

@@ -87,7 +87,7 @@ struct TransportControls: View {
         .sensoryFeedback(.impact(weight: .light), trigger: taps)
     }
 
-    private func button(_ title: String, systemImage: String, size: CGFloat, command: PlayerCommand) -> some View {
+    private func button(_ title: LocalizedStringKey, systemImage: String, size: CGFloat, command: PlayerCommand) -> some View {
         Button {
             taps += 1
             remote.send(command)
@@ -258,7 +258,7 @@ struct OptionsBar: View {
         }
     }
 
-    private func optionLabel(_ title: String, systemImage: String) -> some View {
+    private func optionLabel(_ title: LocalizedStringKey, systemImage: String) -> some View {
         Image(systemName: systemImage)
             .font(.system(size: 18, weight: .medium))
             .frame(width: 52, height: 52)

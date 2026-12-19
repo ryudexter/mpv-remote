@@ -96,9 +96,10 @@ or subtitle, no other app's name, no price word, and no local keyword that repea
 localization the same store searches (en-US in the US and Japan, en-GB elsewhere, en-CA in Canada), since Apple adds
 those fields up. That's why `audio`, `film`, `mac` and `player` appear only in the English fields.
 
-Every non-English description ends with one line saying the app's screens are in English (e.g. "Uygulamanın
-ekranları İngilizcedir.", "アプリの画面は英語です。"). UI labels inside the descriptions (Enter Address Manually, Try the
-Demo) stay in English for the same reason.
+Until 1.4, every non-English description ended with one line saying the app's screens are in English, and named
+the buttons (Enter Address Manually, Try the Demo) in English. Since 1.5 the app is translated (see the end of this
+file): those lines are gone, and the check makes every description name the buttons as the app shows them in that
+language.
 
 ## Optional names (separate approval)
 
@@ -154,3 +155,23 @@ more conventional. A native read of the subtitles alone would remove most of the
 5. About a week after 1.4 is live, re-run the baseline (`baseline-2026-11-24.md`, last section) and compare.
 
 From 1.4 on, every update needs What's New in all 14 locales.
+
+## 1.5: the app in 26 languages (2026-12-18)
+
+The iPhone and Watch apps are now translated (App/Localization), so the store text follows:
+
+- **18 more locales**, 32 in all: ar-SA, da, en-AU, es-ES, he, hi, id, it, ms, nl-NL, no, pl, pt-PT, ro, sv, th, uk, vi
+  (Headroom's set). Name "MPV Player Remote" everywhere; local subtitle, keywords, promotional text and description,
+  written from en-US. No search research was done for them (no baseline as for 1.4), so their keywords are educated
+  guesses. Their promotional text names no Apple product (checked); the 1.4 locales keep theirs.
+- **The 11 existing non-English descriptions** lose the "screens are in English" line and name the buttons in their
+  language ("Adresse manuell eingeben", 「デモを試す」…). Nothing else in them changed.
+- **What's New** for 1.5 in all 32: the app now speaks your language, the demo's series too, and the per-app
+  language in Settings.
+- `STOREFRONTS` now covers every storefront the 32 locales are searched in (from Headroom's table), and the price
+  and Apple-product word lists are Headroom's.
+
+Least sure among the new ones: he, ar-SA, th and hi (subtitles and keywords), then ms, id and vi. ro is written with
+"tu", es-ES says "el Mac", and hi uses सेटिंग्ज़ for Settings. All of it is Claude's and not native-checked.
+
+From 1.5 on, every update needs What's New in all 32 locales.

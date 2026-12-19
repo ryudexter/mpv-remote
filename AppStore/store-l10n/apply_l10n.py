@@ -3,18 +3,21 @@
 
     python3 -I AppStore/store-l10n/apply_l10n.py check
     python3 -I AppStore/store-l10n/apply_l10n.py status
-    python3 -I AppStore/store-l10n/apply_l10n.py apply --version 1.4 [--locales en-US,en-GB,...] [--name-suffix]
+    python3 -I AppStore/store-l10n/apply_l10n.py apply --version 1.5 [--locales en-US,en-GB,...] [--name-suffix]
                                                         [--send]
 
-Written 2026-11-24 (proposal.md, baseline-2026-11-24.md). Nothing here was sent to App Store Connect then: 1.3 is
-live and no version 1.4 existed, so nothing was editable.
+Written 2026-11-24 for 1.4 (proposal.md, baseline-2026-11-24.md: 14 locales). Extended 2026-12-18 for 1.5, when the
+app itself was translated into 26 languages (App/Localization): 18 more locales, and the "screens are in English"
+lines are gone.
 
 - check: offline. Apple's limits counted in characters (name and subtitle 30, keywords 100, promotional text 170,
   description and What's New 4000), NFC, keyword rules (comma-separated, no spaces next to commas, no empty entry,
   no word twice, no word already in the name or subtitle), no Apple product name in a name or subtitle, no price
   word in a name, subtitle, keywords or promotional text, no other app's name in a name, subtitle or keywords,
-  every non-English description ends with the "screens are in English" line, and no keyword repeated across
-  localizations that one storefront searches together (Apple adds their fields up).
+  no Apple product name in the promotional text of the locales added for 1.5 (the 1.4 ones keep theirs), no
+  "screens are in English" line left anywhere, every description names the app's Enter Address Manually and Try
+  the Demo buttons as the app shows them in that language (App/Localization/translations), and no keyword repeated
+  across localizations that one storefront searches together (Apple adds their fields up).
 - status: GETs only. The iOS versions and app infos, which of them can be edited now, and which of these locales
   each one has.
 - apply: a dry run unless --send. Needs --version (an existing iOS version in an editable state; this script never
@@ -27,7 +30,7 @@ live and no version 1.4 existed, so nothing was editable.
     2. version: PATCH the locales it has, read again after step 1 (App Store Connect adds an empty version
        localization for each locale step 1 adds to the app info); POST the new ones (description, keywords,
        promotional text, What's New, support URL). A new version starts with an empty promotional text, so it is
-       always written.
+       always written. A version localization without a support URL (the empty ones of step 1) gets en-US's.
     3. app info again, for the version-first locales.
     Every write is read back and compared; the states of all versions and app infos are printed at the end to show
     nothing else moved.
@@ -40,6 +43,7 @@ import json, os, re, subprocess, sys, tempfile, unicodedata
 
 APP = "6823685362"
 HERE = os.path.dirname(os.path.abspath(__file__))
+APP_STRINGS = os.path.join(HERE, "..", "..", "App", "Localization", "translations")
 ASC = os.path.expanduser("~/.appstoreconnect/asc.py")
 TEXT = os.path.join(HERE, "locales.json")
 BRAND = "MPV Player Remote"
@@ -52,16 +56,35 @@ LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotionalText": 170, "
 ENGLISH = {"en-US", "en-GB", "en-CA", "en-AU"}
 # Apple product names: 5.2.5 rejections (Cingle Mac, MPV Tiger) for these in a name or subtitle.
 APPLE_PRODUCTS = {"apple", "iphone", "ipad", "ipados", "ios", "mac", "macs", "macos", "macbook", "imac", "watch",
-                  "watchos", "tvos", "siri", "airplay", "airpods", "homepod", "facetime", "アップル", "アイフォン",
-                  "マック", "애플", "아이폰", "맥", "맥북", "苹果", "蘋果", "айфон", "макбук", "мак"}
+                  "watchos", "tvos", "siri", "airplay", "airpods", "homepod", "facetime", "icloud", "アップル",
+                  "アイフォン", "マック", "애플", "아이폰", "맥", "맥북", "苹果", "蘋果", "айфон", "айфона", "макбук", "мак",
+                  "आईफोन", "मैक", "آيفون", "ايفون", "ماك", "ไอโฟน", "אייפון", "מק"}
 # Other apps (2.3.7): never in a name, subtitle or keywords.
 OTHER_APPS = {"iina", "vlc", "infuse", "outplayer", "plex", "kodi", "jellyfin", "emby", "elmedia", "movist",
               "potplayer", "mplayer", "nplayer", "remotemouse", "unified"}
 # Price words: never in a name, subtitle, keywords or promotional text (2.3.7). The description may state the price.
-PRICE_WORDS = ("free", "nothing to buy", "price", "purchase", "discount", "trial", "gratis", "gratuit", "gratuite",
-               "gratuito", "grátis", "kostenlos", "umsonst", "бесплатн", "ücretsiz", "bedava", "fiyat", "無料",
-               "タダ", "免费", "免費", "무료", "$", "€", "£", "¥", "₺")
-# The last line of every non-English description says the app's screens are in English.
+# (Headroom's list, Scripts/store_l10n.py, added 2026-12-18.) "free up" isn't a price: English "free" counts only when
+# "up" doesn't follow. PRICE_STEMS count in any ending (бесплатная, gratuitamente, darmowe, purchases…).
+PRICE_WORDS = ("nothing to buy", "price", "discount", "gratis", "gratuit", "gratuite", "gratuito", "gratuita", "grátis",
+               "kostenlos", "umsonst", "бесплатно", "безкоштовно", "ücretsiz", "bedava", "fiyat", "無料", "タダ", "免费",
+               "免費", "무료", "مجاني", "مجانا", "مجانية", "मुफ्त", "मुफ़्त", "फ्री", "percuma", "ฟรี", "miễn phí",
+               "gratuită", "za darmo", "חינם", "prix", "precio", "preço", "preis", "prezzo", "prijs", "cena", "цена",
+               "ціна", "سعر", "कीमत", "価格", "가격", "价格", "價格", "harga", "ราคา", "giá", "pris", "preț", "sale",
+               "cheap", "$", "€", "£", "¥", "₹", "₩", "₺", "₽", "₴", "zł")
+PRICE_STEMS = ("бесплатн", "безкоштовн", "gratuit", "darmow", "bezpłatn", "kostenl", "kostnadsfri", "ücretsiz",
+               "percuma", "gratisan", "purchas", "trial")
+NO_SPACE_SCRIPT = re.compile(r"[฀-๿぀-ヿ㐀-鿿가-힯豈-﫿]")
+# Arabic vowel marks and tatweel: «مجانًا» is «مجانا» to a reader, and to search.
+ARABIC_MARKS = re.compile("[\u0640\u064B-\u0652\u0670]")
+# Locales added for 1.5: their promotional text names no Apple product either (the 1.4 ones, already live, do).
+ADDED_FOR_1_5 = {"ar-SA", "da", "en-AU", "es-ES", "he", "hi", "id", "it", "ms", "nl-NL", "no", "pl", "pt-PT", "ro",
+                 "sv", "th", "uk", "vi"}
+# The app's language for each store locale (App/Localization/translations; English is the source).
+APP_LANGUAGE = {"ar-SA": "ar", "de-DE": "de", "es-ES": "es", "es-MX": "es", "fr-FR": "fr", "fr-CA": "fr",
+                "nl-NL": "nl", "no": "nb", "pt-PT": "pt-BR"}
+# The buttons the descriptions tell people to tap, by their English keys in the app.
+BUTTONS = ("Enter Address Manually", "Try the Demo")
+# Until 1.5 the app was English-only and these closed the descriptions; now none may be left.
 ENGLISH_SCREENS = {
     "es-MX": "Las pantallas de la app están en inglés.",
     "pt-BR": "As telas do app estão em inglês.",
@@ -76,21 +99,42 @@ ENGLISH_SCREENS = {
     "zh-Hant": "App 介面為英文。",
 }
 # Storefronts and the English localization each searches next to its own (Apple's "App Store localizations" table;
-# only the locales this app has or proposes). A local keyword that repeats a word of that English localization (its
-# keywords, name or subtitle) is a wasted slot there, since Apple adds the fields up. Duplicates between two local
-# languages (es-MX and pt-BR both searched in the US, say) are allowed: each one's home store needs it.
+# only the locales this app has; the 1.5 ones from Headroom's SHARED_STOREFRONTS). A local keyword that repeats a word
+# of that English localization (its keywords, name or subtitle) is a wasted slot there, since Apple adds the fields
+# up. Duplicates between two local languages (es-MX and pt-BR both searched in the US, say) are allowed: each one's
+# home store needs it. en-AU is "local" in Australia, next to en-GB.
 STOREFRONTS = {
-    "United States": ("en-US", ["es-MX", "fr-FR", "pt-BR", "ru", "ko", "zh-Hans", "zh-Hant"]),
+    "United States": ("en-US", ["es-MX", "fr-FR", "pt-BR", "ru", "ko", "zh-Hans", "zh-Hant", "ar-SA", "vi"]),
     "Japan": ("en-US", ["ja"]),
     "Türkiye": ("en-GB", ["tr"]),
     "Mexico and Latin America": ("en-GB", ["es-MX"]),
     "Brazil": ("en-GB", ["pt-BR"]),
     "Korea": ("en-GB", ["ko"]),
-    "China mainland": ("en-GB", ["zh-Hans"]),
+    "China mainland and Singapore": ("en-GB", ["zh-Hans"]),
     "Taiwan, Hong Kong, Macau": ("en-GB", ["zh-Hant"]),
-    "Russia": ("en-GB", ["ru"]),
-    "Switzerland": ("en-GB", ["de-DE", "fr-FR"]),
+    "Russia and Ukraine": ("en-GB", ["ru", "uk"]),
+    "Switzerland": ("en-GB", ["de-DE", "fr-FR", "it"]),
     "Canada": ("en-CA", ["fr-CA"]),
+    "Australia": ("en-GB", ["en-AU"]),
+    "Spain": ("en-GB", ["es-ES"]),
+    "Portugal": ("en-GB", ["pt-PT"]),
+    "Belgium": ("en-GB", ["nl-NL", "fr-FR"]),
+    "Germany and Austria": ("en-GB", ["de-DE"]),
+    "France": ("en-GB", ["fr-FR"]),
+    "Italy": ("en-GB", ["it"]),
+    "Netherlands": ("en-GB", ["nl-NL"]),
+    "Sweden": ("en-GB", ["sv"]),
+    "Denmark": ("en-GB", ["da"]),
+    "Norway": ("en-GB", ["no"]),
+    "Poland": ("en-GB", ["pl"]),
+    "Romania": ("en-GB", ["ro"]),
+    "Arabic storefronts": ("en-GB", ["ar-SA"]),
+    "Israel": ("en-GB", ["he"]),
+    "India": ("en-GB", ["hi"]),
+    "Indonesia": ("en-GB", ["id"]),
+    "Malaysia": ("en-GB", ["ms"]),
+    "Thailand": ("en-GB", ["th"]),
+    "Vietnam": ("en-GB", ["vi"]),
 }
 CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯]")
 
@@ -116,15 +160,28 @@ def in_title(keyword, title):
 
 
 def price_words(text):
-    t = text.lower()
-    hits = []
-    for p in PRICE_WORDS:
-        if re.match(r"\w", p) and not CJK.search(p):
-            if re.search(rf"(?<![^\W\d_]){re.escape(p)}", t):
-                hits.append(p)
-        elif p in t:
-            hits.append(p)
-    return hits
+    t = ARABIC_MARKS.sub("", text.casefold())
+    hits = [p for p in PRICE_WORDS
+            if (p in t if (not re.match(r"\w", p) or NO_SPACE_SCRIPT.search(p))
+                else re.search(rf"(?<![^\W_]){re.escape(p)}(?![^\W_])", t))]
+    if re.search(r"\bfree\b(?!\s+up)", t):
+        hits.append("free")
+    hits += [m.group(0) for stem in PRICE_STEMS for m in re.finditer(rf"(?<![^\W_]){re.escape(stem)}\w*", t)]
+    return sorted(set(hits))
+
+
+def apple_products(text):
+    return sorted((words(text) & APPLE_PRODUCTS) | {p for p in APPLE_PRODUCTS if NO_SPACE_SCRIPT.search(p) and p in text})
+
+
+def app_buttons(loc):
+    """The app's own labels for BUTTONS in the language it shows to this locale's users."""
+    lang = APP_LANGUAGE.get(loc, loc)
+    if lang.startswith("en"):
+        return list(BUTTONS)
+    with open(os.path.join(APP_STRINGS, lang, "ui.json"), encoding="utf-8") as f:
+        ui = json.load(f)
+    return [ui[b] for b in BUTTONS]
 
 
 def load():
@@ -162,8 +219,8 @@ def texts():
             problems.append(f"{loc} nameWithSuffix doesn't start with '{BRAND}:'")
         for k in ("name", "nameWithSuffix", "subtitle"):
             v = info.get(k) or ""
-            if words(v) & APPLE_PRODUCTS or any(p in v for p in APPLE_PRODUCTS if CJK.search(p)):
-                problems.append(f"{loc} {k} names an Apple product: {v!r}")
+            if apple_products(v):
+                problems.append(f"{loc} {k} names an Apple product: {apple_products(v)}")
             if price_words(v):
                 problems.append(f"{loc} {k} has a price word: {price_words(v)}")
             if words(v) & OTHER_APPS:
@@ -171,6 +228,8 @@ def texts():
         for k in ("keywords", "promotionalText"):
             if price_words(ver[k]):
                 problems.append(f"{loc} {k} has a price word: {price_words(ver[k])}")
+        if loc in ADDED_FOR_1_5 and apple_products(ver["promotionalText"]):
+            problems.append(f"{loc} promotionalText names an Apple product: {apple_products(ver['promotionalText'])}")
         kw = ver["keywords"].split(",")
         if "" in kw or any(w != w.strip() for w in kw):
             problems.append(f"{loc} keywords: a space next to a comma, or an empty entry")
@@ -184,12 +243,15 @@ def texts():
             clash = [w for w in kw if in_title(w, title)]
             if clash:
                 problems.append(f"{loc} keywords already in the name or subtitle: {clash}")
-        if loc not in ENGLISH:
-            line = ENGLISH_SCREENS.get(loc)
-            if not line:
-                problems.append(f"{loc}: no 'screens are in English' line defined")
-            elif not ver["description"].rstrip().endswith(line):
-                problems.append(f"{loc} description doesn't end with {line!r}")
+        for k in VERSION_FIELDS:
+            left = [line for line in ENGLISH_SCREENS.values() if line in ver[k]]
+            if left:
+                problems.append(f"{loc} {k} still says the app is in English: {left}")
+        missing = [b for b in app_buttons(loc) if b not in ver["description"]]
+        if missing:
+            problems.append(f"{loc} description doesn't name the app's buttons as the app shows them: {missing}")
+        if loc not in ENGLISH and any(b in ver["description"] for b in BUTTONS):
+            problems.append(f"{loc} description names a button in English")
     for store, (base, others) in STOREFRONTS.items():
         if base not in t:
             continue
@@ -298,8 +360,8 @@ def status():
         print(f"  {v['attributes']['versionString']} ({v['attributes']['appStoreState']}) has {sorted(have)}; "
               f"of locales.json, missing {sorted(set(t) - set(have))}")
     if not editable:
-        print("No editable iOS version: nothing can be written until version 1.4 is created in App Store Connect "
-              "(the user does that; this script never creates one).")
+        print("No editable iOS version: nothing can be written until the next version is created in App Store "
+              "Connect (this script never creates one).")
     infos = [i for i in app_infos() if i["attributes"]["state"] not in LIVE_INFO]
     print(f"App info for the next version: {infos[0]['id']} ({infos[0]['attributes']['state']})" if infos else
           "No app info for a next version yet (it appears when the version is created).")
@@ -373,6 +435,9 @@ def apply():
     for loc, fields in want_ver.items():
         if loc in have_ver:
             change = {k: v for k, v in fields.items() if have_ver[loc]["attributes"].get(k) != v}
+            # The empty ones App Store Connect adds (above) come without a support URL, which submission needs.
+            if not have_ver[loc]["attributes"].get("supportUrl"):
+                change["supportUrl"] = support
             if not change:
                 print(f"  version {loc}: already this")
                 continue
@@ -400,7 +465,8 @@ def apply():
         print("Dry run: nothing written.")
         return
     compare("app info", want_info, {l: d["attributes"] for l, d in localizations(info_path).items()})
-    compare(f"iOS {number}", want_ver, {l: d["attributes"] for l, d in localizations(ver_path).items()})
+    compare(f"iOS {number}", {loc: dict(fields, supportUrl=support) for loc, fields in want_ver.items()},
+            {l: d["attributes"] for l, d in localizations(ver_path).items()})
     print("States now (nothing is submitted by this script):")
     states()
 

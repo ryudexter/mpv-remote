@@ -13,7 +13,7 @@ extension Track {
         case let (nil, language?):
             return language
         case (nil, nil):
-            return "Track \(number)"
+            return String(localized: "Track \(number)", comment: "An audio or subtitle track with no name or language")
         }
     }
 }

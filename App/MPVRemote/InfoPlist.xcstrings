@@ -1,0 +1,167 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocalNetworkUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يبحث تطبيق MPV Remote عن أجهزة الكمبيوتر التي تشغّل mpv على شبكة Wi‑Fi لديك ليتمكن من التحكم فيها."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote søger efter computere, der kører mpv, på dit Wi-Fi, så den kan styre dem."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote sucht in deinem WLAN nach Computern, auf denen mpv läuft, um sie zu steuern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote looks for computers running mpv on your Wi-Fi so it can control them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote busca en tu red Wi-Fi equipos que ejecuten mpv para poder controlarlos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote recherche les ordinateurs qui exécutent mpv sur votre réseau Wi-Fi afin de pouvoir les contrôler."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האפליקציה MPV Remote מחפשת ברשת ה-Wi‑Fi שלך מחשבים שמריצים mpv כדי לשלוט בהם."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote आपके Wi-Fi पर mpv चला रहे कंप्यूटर ढूँढता है ताकि उन्हें कंट्रोल कर सके।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote mencari komputer yang menjalankan mpv di Wi-Fi Anda agar dapat mengontrolnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote cerca sulla tua rete Wi-Fi i computer con mpv per poterli controllare."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remoteは、操作のためにWi-Fi上でmpvを実行しているコンピュータを探します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote가 제어할 수 있도록 Wi-Fi에서 mpv를 실행 중인 컴퓨터를 찾습니다."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote mencari komputer yang menjalankan mpv pada Wi-Fi anda supaya ia boleh mengawalnya."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote ser etter datamaskiner som kjører mpv på Wi-Fi-nettet ditt, slik at den kan styre dem."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote zoekt op je wifinetwerk naar computers met mpv, zodat het ze kan bedienen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote szuka w Twojej sieci Wi-Fi komputerów z mpv, aby móc nimi sterować."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O MPV Remote procura computadores com o mpv na sua rede Wi-Fi para poder controlá-los."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote caută în rețeaua ta Wi-Fi computere care rulează mpv, ca să le poată controla."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote ищет в вашей сети Wi-Fi компьютеры с mpv, чтобы управлять ими."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote letar efter datorer som kör mpv på ditt wifi så att den kan styra dem."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote จะค้นหาคอมพิวเตอร์ที่เรียกใช้ mpv บน Wi-Fi ของคุณเพื่อควบคุม"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote, kontrol edebilmek için Wi-Fi ağınızda mpv çalıştıran bilgisayarları arar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote шукає у вашій мережі Wi-Fi комп’ютери з mpv, щоб керувати ними."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote tìm các máy tính chạy mpv trên mạng Wi-Fi của bạn để có thể điều khiển chúng."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote 会在你的无线局域网中查找运行 mpv 的电脑，以便控制它们。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MPV Remote 會在你的 Wi-Fi 網路上尋找執行 mpv 的電腦，以便控制它們。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

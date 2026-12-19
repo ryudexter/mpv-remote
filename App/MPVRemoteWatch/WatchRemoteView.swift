@@ -82,7 +82,11 @@ private struct Pad: View {
 
     var body: some View {
         let player = link.state?.player
+        // Playback runs left to right in every language, as in Apple's own
+        // players: the swipes, the skip marks and the keys don't mirror in
+        // Arabic and Hebrew.
         SwipeArea(keyStrip: keyStrip)
+            .environment(\.layoutDirection, .leftToRight)
             .disabled(!link.isPlaying)
             .background {
                 RoundedRectangle(cornerRadius: cornerRadius)
@@ -127,6 +131,7 @@ private struct Pad: View {
                     RoundKey("Next", systemImage: "forward.end.fill", command: .playlistNext, diameter: 36)
                         .disabled((link.state?.playlistCount ?? 0) < 2)
                 }
+                .environment(\.layoutDirection, .leftToRight)
                 // 10 points between the keys, closing up on the narrowest Watches.
                 .frame(maxWidth: 156)
                 .padding(.horizontal, 4)
@@ -146,24 +151,28 @@ private struct NowPlaying: View {
             let duration = max(player?.duration ?? 0, 0.001)
             let position = link.position(at: context.date)
             VStack(spacing: 4) {
-                Text(player?.title ?? "Untitled")
+                Text(player?.title ?? String(localized: "Untitled", comment: "What's playing has no title"))
                     .font(.footnote.weight(.semibold))
                     .lineLimit(1)
-                GeometryReader { geometry in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(.white.opacity(0.2))
-                        Capsule().fill(.white)
-                            .frame(width: geometry.size.width * min(max(position / duration, 0), 1))
+                Group {
+                    GeometryReader { geometry in
+                        ZStack(alignment: .leading) {
+                            Capsule().fill(.white.opacity(0.2))
+                            Capsule().fill(.white)
+                                .frame(width: geometry.size.width * min(max(position / duration, 0), 1))
+                        }
                     }
+                    .frame(height: 3)
+                    HStack {
+                        Text(formatTime(position))
+                        Spacer()
+                        Text("-" + formatTime(duration - position))
+                    }
+                    .font(.system(size: 11).monospacedDigit())
+                    .foregroundStyle(.secondary)
                 }
-                .frame(height: 3)
-                HStack {
-                    Text(formatTime(position))
-                    Spacer()
-                    Text("-" + formatTime(duration - position))
-                }
-                .font(.system(size: 11).monospacedDigit())
-                .foregroundStyle(.secondary)
+                // Like the pad: the timeline runs left to right in every language.
+                .environment(\.layoutDirection, .leftToRight)
             }
         }
         .accessibilityElement(children: .combine)
@@ -460,7 +469,7 @@ private struct PlayerOptions: View {
                 }
                 if !player.subtitleTracks.isEmpty {
                     Section("Subtitles") {
-                        row("Off", isSelected: !player.subtitleTracks.contains(where: \.isSelected)) {
+                        row(String(localized: "Off", comment: "Subtitles turned off"), isSelected: !player.subtitleTracks.contains(where: \.isSelected)) {
                             link.send(.selectSubtitle(nil))
                         }
                         ForEach(player.subtitleTracks) { track in
